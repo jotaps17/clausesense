@@ -18,11 +18,25 @@ import { rules as euRights } from "./rules/eu/user_rights";
 import { rules as euCrossBorder } from "./rules/eu/cross_border";
 import { rules as euProfiling } from "./rules/eu/profiling";
 import { rules as brLgpd } from "./rules/br/lgpd";
+import { ptPatterns, type LocaleExtension } from "./rules/pt/patterns";
 
 export const ENGINE_VERSION = "0.1.0";
-export const RULE_BUNDLE_VERSION = "0.1.0";
+export const RULE_BUNDLE_VERSION = "0.2.0";
 
-const COMMON_RULES: Rule[] = [
+/** Adds locale patterns (e.g. Portuguese) to the rules they extend, by rule id. */
+export function mergeLocalePatterns(rules: Rule[], ext: Record<string, LocaleExtension>): Rule[] {
+  return rules.map((rule) => {
+    const e = ext[rule.id];
+    if (!e) return rule;
+    return {
+      ...rule,
+      patterns: [...rule.patterns, ...(e.patterns ?? [])],
+      negated_by: [...(rule.negated_by ?? []), ...(e.negated_by ?? [])],
+    };
+  });
+}
+
+const BASE_COMMON_RULES: Rule[] = [
   ...commonDataSharing,
   ...commonDataCollection,
   ...commonDataRetention,
@@ -32,6 +46,8 @@ const COMMON_RULES: Rule[] = [
   ...commonSecurity,
   ...commonDarkPatterns,
 ];
+
+const COMMON_RULES: Rule[] = mergeLocalePatterns(BASE_COMMON_RULES, ptPatterns);
 
 const JURISDICTION_RULES: Record<Jurisdiction, Rule[]> = {
   US: [...usRights, ...usChildren],
@@ -109,9 +125,12 @@ function applyRule(
     if (!matched) continue;
 
     if (rule.negated_by) {
-      const contextStart = Math.max(0, sentence.offset - 200);
-      const contextEnd = Math.min(fullText.length, sentence.offset + sentence.text.length + 200);
-      const context = fullText.slice(contextStart, contextEnd);
+      let context = fullText;
+      if (rule.negation_scope !== "document") {
+        const contextStart = Math.max(0, sentence.offset - 200);
+        const contextEnd = Math.min(fullText.length, sentence.offset + sentence.text.length + 200);
+        context = fullText.slice(contextStart, contextEnd);
+      }
 
       const negated = rule.negated_by.some((neg) => neg.test(context));
       if (negated) continue;

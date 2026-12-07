@@ -57,7 +57,7 @@ function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `clausesentinel-${report.id.slice(0, 8)}.json`;
+    a.download = `clausesense-${report.id.slice(0, 8)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -73,7 +73,7 @@ function App() {
   return (
     <div id="app">
       <header class="header">
-        <span class="header-logo">ClauseSentinel</span>
+        <span class="header-logo">ClauseSense</span>
         <div class="header-actions">
           <a onClick={() => api.runtime.openOptionsPage()}>Settings</a>
         </div>

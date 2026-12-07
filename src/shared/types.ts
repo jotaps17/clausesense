@@ -78,6 +78,12 @@ export interface Rule {
   patterns: RulePattern[];
   requires?: string[];
   negated_by?: RegExp[];
+  /**
+   * Where negated_by is checked. "context" (default): 200 chars around the
+   * matched sentence. "document": the whole text, for rules that flag the
+   * absence of something anywhere in the document (e.g. LGPD rights, DPO).
+   */
+  negation_scope?: "context" | "document";
 }
 
 export type ScanStatus =
@@ -101,8 +107,15 @@ export interface UserPreferences {
   maxStoredReports: number;
 }
 
+function browserLanguage(): UserPreferences["language"] {
+  const lang = typeof navigator !== "undefined" ? navigator.language ?? "" : "";
+  if (lang.startsWith("pt")) return "pt";
+  if (lang.startsWith("es")) return "es";
+  return "en";
+}
+
 export const DEFAULT_PREFERENCES: UserPreferences = {
-  language: "en",
+  language: browserLanguage(),
   theme: "system",
   verbosity: "compact",
   maxStoredReports: 5,
