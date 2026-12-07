@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "ClauseSentinel",
+  "name": "ClauseSense",
   "version": "0.1.0",
   "description": "Scans terms, privacy policies and agreements for data, privacy, and security hazards. Not legal advice.",
   "default_locale": "en",
   "browser_specific_settings": {
     "gecko": {
-      "id": "clausesentinel@clausesentinel.app",
+      "id": "clausesense@j2data.com.br",
       "strict_min_version": "121.0"
     }
   },

@@ -1,5 +1,5 @@
 {
-  "app_name": "ClauseSentinel",
+  "app_name": "ClauseSense",
   "tagline": "Analiza esta página en busca de riesgos legales",
   "scan_button": "Analizar esta página",
   "scanning": "Analizando...",
@@ -14,7 +14,7 @@
   "no_findings": "No se detectaron riesgos.",
   "jurisdiction_label": "Jurisdicción detectada",
   "jurisdiction_none": "Jurisdicción poco clara — ejecutando solo reglas genéricas.",
-  "disclaimer": "Esto no es asesoramiento legal. ClauseSentinel identifica patrones solo para tu información.",
+  "disclaimer": "Esto no es asesoramiento legal. ClauseSense identifica patrones solo para tu información.",
   "severity_low": "Bajo",
   "severity_medium": "Medio",
   "severity_high": "Alto",
@@ -40,7 +40,7 @@
     "critical": "Este documento contiene riesgos críticos. Lee atentamente antes de aceptar."
   },
   "options": {
-    "title": "Configuración de ClauseSentinel",
+    "title": "Configuración de ClauseSense",
     "language": "Idioma de la interfaz",
     "theme": "Tema",
     "theme_light": "Claro",

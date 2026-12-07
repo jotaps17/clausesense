@@ -39,6 +39,10 @@ const SIGNALS: JurisdictionSignal[] = [
   { pattern: /Lei\s+13\.709/i, weight: 0.35, jurisdiction: "BR" },
   { pattern: /\bBrasil\b|\bBrazil\b/i, weight: 0.10, jurisdiction: "BR" },
   { pattern: /proteção\s+de\s+dados\s+pessoais/i, weight: 0.20, jurisdiction: "BR" },
+  // Portuguese-language policy vocabulary (a pt-BR policy on a .com domain
+  // that never names the LGPD should still get the BR rules)
+  { pattern: /dados\s+pessoais/i, weight: 0.15, jurisdiction: "BR" },
+  { pattern: /pol[íi]tica\s+de\s+privacidade|termos\s+de\s+uso/i, weight: 0.10, jurisdiction: "BR" },
 ];
 
 export function detectJurisdictions(text: string, url: string): JurisdictionScores {

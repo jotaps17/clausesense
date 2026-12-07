@@ -20,7 +20,18 @@ advice.
   and user rights for the US).
 - Popup UI (Preact) summarizes the hazards found on the current page;
   options page for settings.
-- Available in English, Portuguese (BR), and Spanish.
+- Rules match policies written in English and Portuguese (BR); results are
+  shown in English, Portuguese (BR) or Spanish (defaults to the browser's
+  language).
+- Brazil/LGPD checks: data-subject rights (art. 18), Encarregado/DPO contact
+  (art. 41), legal basis (arts. 7/9), generic consent (art. 8 §4), sensitive
+  data (art. 11), international transfer (art. 33), children's data (art. 14)
+  and the right to petition the ANPD.
+
+## Privacy
+
+No data leaves the browser. See [PRIVACY.md](PRIVACY.md). Chrome Web Store
+submission kit: [docs/chrome-web-store.md](docs/chrome-web-store.md).
 
 ## Stack
 

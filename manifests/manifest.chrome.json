@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "ClauseSentinel",
+  "name": "ClauseSense",
   "version": "0.1.0",
   "description": "Scans terms, privacy policies and agreements for data, privacy, and security hazards. Not legal advice.",
   "action": {

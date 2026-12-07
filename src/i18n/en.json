@@ -1,5 +1,5 @@
 {
-  "app_name": "ClauseSentinel",
+  "app_name": "ClauseSense",
   "tagline": "Scan this page for legal hazards",
   "scan_button": "Scan this page",
   "scanning": "Analyzing...",
@@ -14,7 +14,7 @@
   "no_findings": "No hazards detected.",
   "jurisdiction_label": "Detected jurisdiction",
   "jurisdiction_none": "Jurisdiction unclear — running generic rules only.",
-  "disclaimer": "This is not legal advice. ClauseSentinel flags patterns for your awareness only.",
+  "disclaimer": "This is not legal advice. ClauseSense flags patterns for your awareness only.",
   "severity_low": "Low",
   "severity_medium": "Medium",
   "severity_high": "High",
@@ -40,7 +40,7 @@
     "critical": "This document contains critical hazards. Read carefully before accepting."
   },
   "options": {
-    "title": "ClauseSentinel Settings",
+    "title": "ClauseSense Settings",
     "language": "Interface language",
     "theme": "Theme",
     "theme_light": "Light",
