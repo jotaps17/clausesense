@@ -15,7 +15,11 @@
   "background": {
     "service_worker": "background/index.js"
   },
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
   "host_permissions": [],
   "web_accessible_resources": [],
   "icons": {
@@ -27,5 +31,8 @@
   "options_ui": {
     "page": "options/index.html",
     "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }

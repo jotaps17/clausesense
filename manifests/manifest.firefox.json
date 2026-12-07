@@ -20,10 +20,16 @@
     }
   },
   "background": {
-    "scripts": ["background/index.js"],
+    "scripts": [
+      "background/index.js"
+    ],
     "type": "module"
   },
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",
@@ -33,5 +39,8 @@
   "options_ui": {
     "page": "options/index.html",
     "browser_style": false
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
   }
 }
