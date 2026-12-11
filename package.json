@@ -1,6 +1,6 @@
 {
   "name": "clausesense",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Browser extension that flags legal hazards in terms and privacy policies",
   "private": true,
   "scripts": {
@@ -9,7 +9,11 @@
     "build:firefox": "node scripts/build.mjs firefox",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "typecheck": "tsc --noEmit",
-    "serve:test": "npx --yes serve test/web -p 3131"
+    "serve:test": "npx --yes serve test/web -p 3131",
+    "build:dev": "node scripts/build.mjs chrome --dev",
+    "package": "node scripts/package.mjs chrome",
+    "package:firefox": "node scripts/package.mjs firefox",
+    "check": "npm run typecheck && npm test && npm run package"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.268",

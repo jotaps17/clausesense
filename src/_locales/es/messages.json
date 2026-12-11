@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ClauseSense"
+  },
+  "extDescription": {
+    "message": "Señala riesgos de privacidad y datos en términos de uso y políticas de privacidad, con reglas de la LGPD. Funciona en tu navegador."
+  },
+  "actionTitle": {
+    "message": "Analizar esta página con ClauseSense"
+  }
+}

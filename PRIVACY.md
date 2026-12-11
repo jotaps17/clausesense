@@ -21,9 +21,9 @@ Pela permissão `storage`, a extensão guarda localmente, no armazenamento do pr
 | Informação | Para quê | Por quanto tempo |
 |---|---|---|
 | Suas preferências (idioma, tema, nível de detalhe) | Lembrar suas escolhas | Até você desinstalar a extensão |
-| Os últimos relatórios de análise (endereço e título da página, trechos das cláusulas encontradas, pontuação) | Mostrar de novo o último resultado | Até 5 relatórios por padrão; você pode apagar todos em **Configurações → Limpar relatórios** |
+| Os últimos relatórios de análise (endereço e título da página, trechos das cláusulas encontradas, pontuação) | Mostrar de novo o último resultado | Só na memória do navegador, até você fechá-lo (até 5 relatórios por padrão). Você também pode apagar todos em **Configurações → Limpar relatórios** |
 
-Esses dados não saem do seu dispositivo. Ao desinstalar a extensão, o navegador apaga tudo.
+Esses dados não saem do seu dispositivo. Os relatórios somem ao fechar o navegador; as preferências, ao desinstalar a extensão.
 
 ## Compartilhamento
 
@@ -54,4 +54,4 @@ Se a extensão passar a tratar dados de outra forma (por exemplo, enviando algo 
 
 # Privacy Policy — ClauseSense (English summary)
 
-ClauseSense, by J² Data & Intelligence (Brazil), analyzes the text of the current tab **entirely inside your browser**, only when you click its icon. No page text, URL or any other data is sent to us or to third parties. Preferences and the last few reports (page URL, title, matched excerpts, score) are kept in your browser's local storage; you can delete them in Settings or by uninstalling. No accounts, tracking, ads or analytics. Not legal advice. Contact: contato@j2data.com.br.
+ClauseSense, by J² Data & Intelligence (Brazil), analyzes the text of the current tab **entirely inside your browser**, only when you click its icon. No page text, URL or any other data is sent to us or to third parties. Preferences are kept in your browser's local storage. The last few reports (page URL, title, matched excerpts, score) are kept in memory only and disappear when the browser closes. No accounts, tracking, ads or analytics. Not legal advice. Contact: contato@j2data.com.br.
