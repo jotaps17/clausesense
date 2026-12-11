@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ClauseSense",
-  "version": "0.1.0",
-  "description": "Scans terms, privacy policies and agreements for data, privacy, and security hazards. Not legal advice.",
   "default_locale": "en",
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
+  "version": "0.0.0",
   "browser_specific_settings": {
     "gecko": {
       "id": "clausesense@j2data.com.br",
@@ -17,7 +17,8 @@
       "32": "icons/32.png",
       "48": "icons/48.png",
       "128": "icons/128.png"
-    }
+    },
+    "default_title": "__MSG_actionTitle__"
   },
   "background": {
     "scripts": [
@@ -41,6 +42,6 @@
     "browser_style": false
   },
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'"
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'"
   }
 }

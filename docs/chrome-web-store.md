@@ -43,7 +43,7 @@ Analisar o texto de termos de uso e políticas de privacidade na aba atual e des
 |---|---|
 | `activeTab` | Ler o texto da aba atual apenas quando o usuário clica no ícone da extensão, para analisar o documento. |
 | `scripting` | Injetar, sob demanda e só na aba atual, o script que extrai o texto da página para análise local. |
-| `storage` | Guardar localmente as preferências do usuário e os últimos relatórios de análise. |
+| `storage` | Guardar as preferências do usuário (local) e os últimos relatórios de análise (só na memória da sessão). |
 
 **Código remoto:** Não. Todo o código vai no pacote.
 
@@ -58,8 +58,8 @@ Analisar o texto de termos de uso e políticas de privacidade na aba atual e des
 
 ## 4. Envio
 
-1. `npm ci && npm run build:chrome`
-2. Compactar **o conteúdo** de `dist/chrome/` (o `manifest.json` precisa ficar na raiz do .zip).
+1. Ajustar a versão em `package.json` (é a única fonte; o build a grava no manifest).
+2. `npm ci && npm run check`: roda tipos, testes, build de produção, a verificação do pacote e gera `release/clausesense-chrome-<versão>.zip`. Se a verificação achar arquivo faltando, script inline, acesso à rede ou URL inesperada, o .zip não é gerado.
 3. Enviar o .zip, preencher as abas acima e mandar para revisão.
 4. A revisão leva de alguns dias a algumas semanas. Permissões mínimas e sem código remoto tendem a encurtar.
 

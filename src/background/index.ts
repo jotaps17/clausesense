@@ -1,13 +1,16 @@
 import type { DocumentMeta, ScanResult } from "../shared/types";
 import { runEngine } from "../engine/index";
 import { saveReport, getLastReport, clearReports, getPreferences } from "../shared/storage";
-import type { Message } from "./messages";
+import { isOwnSender, isPopupRequest, sanitizeExtractResult } from "./messages";
 
 declare const browser: typeof chrome;
 const api: typeof chrome = typeof browser !== "undefined" ? browser : chrome;
 
 api.runtime.onMessage.addListener(
-  (message: Message, sender, sendResponse: (response: unknown) => void) => {
+  (message: unknown, sender, sendResponse: (response: unknown) => void) => {
+    // Only this extension's own pages may talk to the service worker, and only with known requests.
+    if (!isOwnSender(sender, api.runtime.id) || !isPopupRequest(message)) return false;
+
     if (message.type === "SCAN_REQUEST") {
       handleScan().then(sendResponse).catch((err: unknown) => {
         sendResponse({
@@ -54,7 +57,7 @@ async function handleScan(): Promise<ScanResult> {
       if (api.runtime.lastError) {
         resolve({ error: api.runtime.lastError.message ?? "Extraction failed" });
       } else {
-        resolve(response as { text: string; meta: DocumentMeta });
+        resolve(sanitizeExtractResult(response));
       }
     });
   });

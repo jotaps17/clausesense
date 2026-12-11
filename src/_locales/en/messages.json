@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "ClauseSense"
+  },
+  "extDescription": {
+    "message": "Flags privacy and data risks in terms of service and privacy policies, with LGPD checks. Runs in your browser."
+  },
+  "actionTitle": {
+    "message": "Scan this page with ClauseSense"
+  }
+}
