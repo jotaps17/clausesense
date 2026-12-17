@@ -27,7 +27,7 @@
     "jest": "^30.5.2",
     "preact": "^10.22.0",
     "ts-jest": "^29.4.15",
-    "typescript": "^5.5.2",
+    "typescript": "^7.0.2",
     "webextension-polyfill": "^0.10.0"
   },
   "jest": {
