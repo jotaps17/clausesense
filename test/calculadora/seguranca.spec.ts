@@ -146,3 +146,17 @@ describe("manifest da calculadora", () => {
     expect(semRede.join("\n")).toMatch(/connect-src|unexpected URL/);
   }, 60_000);
 });
+
+describe("séries do BCB", () => {
+  it("usa as séries mensais (IPCA-15 e TR do ContaLegal apontavam para anual e diária)", () => {
+    const { SERIES_BCB } = require("../../calculadora/src/engine/bcb");
+    expect(SERIES_BCB["IPCA-15"]).toBe(7478);
+    expect(SERIES_BCB.TR).toBe(7811);
+  });
+
+  it("descarta o mês corrente, ainda parcial", () => {
+    const { soMesesEncerrados } = require("../../calculadora/src/engine/bcb");
+    expect(soMesesEncerrados({ "2026-11": "0.97", "2026-12": "0.66", "2027-01": "1" }, new Date(2026, 11, 17)))
+      .toEqual({ "2026-11": "0.97" });
+  });
+});

@@ -6,7 +6,7 @@
  * do pacote. Tudo é validado ao baixar e de novo ao ler do armazenamento.
  */
 import embutidos from "../../data/indices.json";
-import { BCB_ORIGIN, INDICES, type IndiceId, type SerieMensal, bcbUrl, parseRespostaBcb, sanitizeSerie } from "../engine/bcb";
+import { BCB_ORIGIN, INDICES, type IndiceId, type SerieMensal, bcbUrl, parseRespostaBcb, sanitizeSerie, soMesesEncerrados } from "../engine/bcb";
 import type { TabelaIndices } from "../engine/calculo";
 import { api } from "./api";
 
@@ -110,7 +110,7 @@ export async function atualizarIndices(hoje = new Date()): Promise<Record<Indice
     const limite = ultima(EMBUTIDA.series[i]);
     // Sem dados embutidos: busca os últimos 10 anos.
     const inicio = limite ? dataBcb(limite) : `01/01/${hoje.getFullYear() - 9}`;
-    const serie = await baixarSerie(i, inicio, fim);
+    const serie = soMesesEncerrados(await baixarSerie(i, inicio, fim), hoje);
     series[i] = Object.fromEntries(Object.entries(serie).filter(([k]) => k > limite));
     contagem[i] = Object.keys(series[i]!).length;
   }

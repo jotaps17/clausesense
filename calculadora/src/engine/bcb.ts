@@ -12,12 +12,12 @@ export type IndiceId = (typeof INDICES)[number];
 export const SERIES_BCB: Record<IndiceId, number> = {
   IPCA: 433,
   "IPCA-E": 10764,
-  "IPCA-15": 10773,
+  "IPCA-15": 7478, // mensal (10773, usado no ContaLegal, é a série anual)
   INPC: 188,
   "IGP-M": 189,
   "IGP-DI": 190,
   SELIC: 4390, // Selic acumulada no mês
-  TR: 226,
+  TR: 7811, // TR mensal, primeiro dia do mês (226, usado no ContaLegal, é diária)
 };
 
 /** Único endereço que a extensão pode consultar. */
@@ -58,6 +58,15 @@ export function parseRespostaBcb(json: unknown): SerieMensal {
     serie[`${d[3]}-${d[2]}`] = v;
   }
   return serie;
+}
+
+/**
+ * Remove o mês corrente e os futuros: a Selic do mês em curso é publicada parcial e mudaria
+ * depois. Só entram competências já encerradas em `hoje`.
+ */
+export function soMesesEncerrados(serie: SerieMensal, hoje: Date): SerieMensal {
+  const atual = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, "0")}`;
+  return Object.fromEntries(Object.entries(serie).filter(([k]) => k < atual));
 }
 
 /** Mantém só pares válidos; usado ao ler dados guardados ou embutidos. */

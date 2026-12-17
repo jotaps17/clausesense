@@ -86,7 +86,7 @@ destino. Veja [`calculadora/PRIVACY.md`](calculadora/PRIVACY.md) e
 ```bash
 npm run build:calculadora    # → dist/calculadora/
 npm run package:calculadora  # → release/calculadora-juridica-<versão>.zip
-npm run indices:atualizar    # baixa as séries do BCB para calculadora/data/indices.json
+NODE_USE_ENV_PROXY=1 npm run indices:atualizar  # séries do BCB → calculadora/data/indices.json (sem o mês em curso)
 ```
 
 ## Screenshots
