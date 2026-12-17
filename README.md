@@ -42,9 +42,9 @@ TypeScript, Preact, esbuild (bundler), Jest + ts-jest (tests), Manifest V3
 
 ```bash
 npm ci
-npm run build          # builds both targets → dist/chrome/ and dist/firefox/
-npm run build:chrome
-npm run build:firefox
+npm run build:chrome   # → dist/chrome/ (also: npm run build)
+npm run build:firefox  # → dist/firefox/
+npm run check          # typecheck, tests, build + package check of both extensions
 ```
 
 Load the unpacked extension from `dist/chrome/` (Chrome) or `dist/firefox/`
@@ -55,6 +55,38 @@ Load the unpacked extension from `dist/chrome/` (Chrome) or `dist/firefox/`
 ```bash
 npm test          # Jest
 npm run typecheck # tsc --noEmit
+```
+
+## Calculadora Jurídica (segunda extensão)
+
+A pasta [`calculadora/`](calculadora/) gera uma extensão separada, com manifest,
+permissões e ficha de loja próprios (a Chrome Web Store exige finalidade única por
+extensão). Ela atualiza débitos judiciais e CDAs do Estado de Mato Grosso:
+
+- Correção monetária por IPCA, IPCA-E, IPCA-15, INPC, IGP-M, IGP-DI, Selic ou TR, com as
+  séries do Banco Central (SGS) embutidas no pacote: funciona sem internet.
+- Juros de mora com termo próprio, multa e honorários (sobre a condenação ou sobre o valor
+  da causa corrigido), despesas.
+- CDA-MT com as três fases legais (IGP-DI, IPCA, Selic) aplicadas automaticamente.
+- Memória de cálculo mês a mês, resumo para copiar e exportação em CSV.
+- Aritmética decimal exata com `BigInt` (sem ponto flutuante, sem dependências novas).
+
+O motor é um porte do motor Python do ContaLegal (do mesmo autor), com as mesmas convenções
+e testado contra os resultados dele (`test/calculadora/referencia.spec.ts`). Diferença
+intencional: na CDA-MT, as transições de fase são comparadas por mês (o original pulava o
+mês de transição quando o início não era dia 1).
+
+Privacidade: valores e datas dos cálculos nunca saem do navegador; o rascunho do formulário
+fica só em `storage.session`. A única rede possível é a permissão **opcional**
+`https://api.bcb.gov.br/*`, pedida quando o usuário clica em "Atualizar índices"; a CSP
+(`connect-src https://api.bcb.gov.br`) e a verificação do pacote barram qualquer outro
+destino. Veja [`calculadora/PRIVACY.md`](calculadora/PRIVACY.md) e
+[`calculadora/docs/chrome-web-store.md`](calculadora/docs/chrome-web-store.md).
+
+```bash
+npm run build:calculadora    # → dist/calculadora/
+npm run package:calculadora  # → release/calculadora-juridica-<versão>.zip
+npm run indices:atualizar    # baixa as séries do BCB para calculadora/data/indices.json
 ```
 
 ## Screenshots

@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Calculadora Jurídica" },
+  "extDescription": { "message": "Atualiza débitos judiciais e CDAs com índices oficiais do Banco Central: correção, juros, multa e honorários." },
+  "actionTitle": { "message": "Calcular atualização de débito" }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculadora Jurídica — Índices</title>
+  <link rel="stylesheet" href="../popup/styles.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main class="app aba">
+    <h1>Índices da Calculadora Jurídica</h1>
+    <p class="nota">Os cálculos usam as séries oficiais do Banco Central (SGS) que vêm dentro da extensão. Elas funcionam sem internet.</p>
+    <table id="tabela" aria-label="Índices disponíveis">
+      <thead><tr><th>Índice</th><th>Série BCB</th><th>Disponível de</th><th>até</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="nota" id="origem"></p>
+
+    <h2>Buscar meses mais recentes</h2>
+    <p class="nota">
+      Opcional. Ao clicar, o navegador pede permissão para a extensão acessar <strong>api.bcb.gov.br</strong>,
+      e só esse endereço. São enviados apenas o código da série e o intervalo de datas. Nenhum valor ou dado
+      dos seus cálculos sai do navegador. Os meses baixados ficam guardados neste navegador.
+    </p>
+    <div class="botoes">
+      <button type="button" class="primario" id="atualizar">Atualizar índices pelo Banco Central</button>
+      <button type="button" id="remover">Apagar meses baixados e revogar permissão</button>
+    </div>
+    <p id="status" role="status" class="nota"></p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

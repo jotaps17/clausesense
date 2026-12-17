@@ -1,0 +1,202 @@
+{
+ "cenario1": {
+  "principal": "10000.00",
+  "correcao": {
+   "indice": "IPCA-E",
+   "periodo": "01/01/2022 → 31/12/2024",
+   "n_meses": 36,
+   "fator_acumulado": "1.16114592",
+   "variacao_pct": "16.1146",
+   "valor_original": "10000.00",
+   "valor_corrigido": "11611.48",
+   "valor_acrescido": "1611.48"
+  },
+  "juros": {
+   "tipo": "simples",
+   "periodo": "01/01/2022 → 31/12/2024",
+   "n_meses": 35,
+   "taxa_am": "1",
+   "percentual_total": "35.00",
+   "base_calculo": "11611.48",
+   "valor_juros": "4064.02"
+  },
+  "valor_corrigido": "11611.48",
+  "valor_juros": "4064.02",
+  "subtotal": "15675.50",
+  "multa": "0",
+  "honorarios": "0",
+  "despesas": "0.00",
+  "total": "15675.50"
+ },
+ "cenario2": {
+  "principal": "25000.00",
+  "correcao": {
+   "indice": "IPCA-E",
+   "periodo": "01/03/2022 → 15/10/2024",
+   "n_meses": 32,
+   "fator_acumulado": "1.13223971",
+   "variacao_pct": "13.2240",
+   "valor_original": "25000.00",
+   "valor_corrigido": "28305.99",
+   "valor_acrescido": "3305.99"
+  },
+  "juros": {
+   "tipo": "simples",
+   "periodo": "10/06/2022 → 15/10/2024",
+   "n_meses": 28,
+   "taxa_am": "1",
+   "percentual_total": "28.00",
+   "base_calculo": "28305.99",
+   "valor_juros": "7925.68"
+  },
+  "valor_corrigido": "28305.99",
+  "valor_juros": "7925.68",
+  "subtotal": "36231.67",
+  "multa": "3623.17",
+  "honorarios": "3623.17",
+  "despesas": "350.50",
+  "total": "43828.51"
+ },
+ "cenario3_causa": {
+  "principal": "8000",
+  "correcao": {
+   "indice": "IPCA-E",
+   "periodo": "01/01/2023 → 01/06/2024",
+   "n_meses": 18,
+   "fator_acumulado": "1.07349151",
+   "variacao_pct": "7.3492",
+   "valor_original": "8000",
+   "valor_corrigido": "8587.95",
+   "valor_acrescido": "587.95"
+  },
+  "juros": {
+   "tipo": "simples",
+   "periodo": "01/01/2023 → 01/06/2024",
+   "n_meses": 17,
+   "taxa_am": "1",
+   "percentual_total": "17.00",
+   "base_calculo": "8587.95",
+   "valor_juros": "1459.95"
+  },
+  "valor_corrigido": "8587.95",
+  "valor_juros": "1459.95",
+  "subtotal": "10047.90",
+  "multa": "1288.19",
+  "honorarios": "1932.28",
+  "despesas": "0.00",
+  "total": "13268.37"
+ },
+ "cda1": {
+  "valor_original": "15432.10",
+  "valor_atualizado": "60822.31",
+  "diferenca": "45390.21",
+  "fator_total": "3.94128537",
+  "variacao_pct": "294.1285",
+  "fases": [
+   {
+    "fase": "Fase 1 — IGP-DI + 1% a.m.",
+    "indice": "IGP-DI",
+    "periodo": "01/2019 → 04/2021",
+    "n_meses": 28,
+    "fundamento": "Art. 47-A Lei 7.098/98 (redação anterior à Lei 11.329/2021)",
+    "valor_entrada": "15432.10",
+    "valor_saida": "28671.55",
+    "cm_fator": "1.46292615",
+    "juros_total_pct": "27.00"
+   },
+   {
+    "fase": "Fase 2 — IPCA + 1% a.m.",
+    "indice": "IPCA",
+    "periodo": "05/2021 → 02/2024",
+    "n_meses": 34,
+    "fundamento": "Lei 11.329/2021 + Portaria SEFAZ-MT 094/2021 + Decreto 916/2021",
+    "valor_entrada": "28671.55",
+    "valor_saida": "45943.19",
+    "cm_fator": "1.20481008",
+    "juros_total_pct": "33.00"
+   },
+   {
+    "fase": "Fase 3 — SELIC (correção + juros unificados)",
+    "indice": "SELIC",
+    "periodo": "03/2024 → 06/2026",
+    "n_meses": 28,
+    "fundamento": "Lei 12.358/2023 + Decreto 762/2024 (vigência Mar/2024)",
+    "valor_entrada": "45943.19",
+    "valor_saida": "60822.31",
+    "cm_fator": "1.32385899",
+    "juros_total_pct": "—"
+   }
+  ]
+ },
+ "cda2": {
+  "valor_original": "15432.10",
+  "valor_atualizado": "21890.22",
+  "diferenca": "6458.12",
+  "fator_total": "1.41848614",
+  "variacao_pct": "41.8486",
+  "fases": [
+   {
+    "fase": "Fase 2 — IPCA + 1% a.m.",
+    "indice": "IPCA",
+    "periodo": "07/2022 → 02/2024",
+    "n_meses": 20,
+    "fundamento": "Lei 11.329/2021 + Portaria SEFAZ-MT 094/2021 + Decreto 916/2021",
+    "valor_entrada": "15432.10",
+    "valor_saida": "19508.60",
+    "cm_fator": "1.06231805",
+    "juros_total_pct": "19.00"
+   },
+   {
+    "fase": "Fase 3 — SELIC (correção + juros unificados)",
+    "indice": "SELIC",
+    "periodo": "03/2024 → 03/2025",
+    "n_meses": 13,
+    "fundamento": "Lei 12.358/2023 + Decreto 762/2024 (vigência Mar/2024)",
+    "valor_entrada": "19508.60",
+    "valor_saida": "21890.22",
+    "cm_fator": "1.12208110",
+    "juros_total_pct": "—"
+   }
+  ]
+ },
+ "cda3": {
+  "valor_original": "15432.10",
+  "valor_atualizado": "28065.92",
+  "diferenca": "12633.82",
+  "fator_total": "1.81867147",
+  "variacao_pct": "81.8671",
+  "fases": [
+   {
+    "fase": "Fase 1 — IGP-DI + 1% a.m.",
+    "indice": "IGP-DI",
+    "periodo": "05/2018 → 12/2020",
+    "n_meses": 32,
+    "fundamento": "Art. 47-A Lei 7.098/98 (redação anterior à Lei 11.329/2021)",
+    "valor_entrada": "15432.10",
+    "valor_saida": "28065.92",
+    "cm_fator": "1.38829745",
+    "juros_total_pct": "31.00"
+   }
+  ]
+ },
+ "cda4": {
+  "valor_original": "15432.10",
+  "valor_atualizado": "19116.07",
+  "diferenca": "3683.97",
+  "fator_total": "1.23872124",
+  "variacao_pct": "23.8721",
+  "fases": [
+   {
+    "fase": "Fase 3 — SELIC (correção + juros unificados)",
+    "indice": "SELIC",
+    "periodo": "05/2024 → 01/2026",
+    "n_meses": 21,
+    "fundamento": "Lei 12.358/2023 + Decreto 762/2024 (vigência Mar/2024)",
+    "valor_entrada": "15432.10",
+    "valor_saida": "19116.07",
+    "cm_fator": "1.23872174",
+    "juros_total_pct": "—"
+   }
+  ]
+ }
+}

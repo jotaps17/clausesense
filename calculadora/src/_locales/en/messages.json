@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "Calculadora Jurídica — Brazilian legal debt calculator" },
+  "extDescription": { "message": "Updates Brazilian court debts and tax certificates with official Central Bank indices: correction, interest, fees." },
+  "actionTitle": { "message": "Calculate debt update" }
+}

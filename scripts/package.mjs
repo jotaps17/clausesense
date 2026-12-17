@@ -1,9 +1,9 @@
 /**
  * Builds, verifies and zips the extension for the store.
  *
- *   node scripts/package.mjs [chrome|firefox]
+ *   node scripts/package.mjs [chrome|firefox|calculadora]
  *
- * Writes release/clausesense-<target>-<version>.zip, with manifest.json at the root.
+ * Writes release/clausesense-<target>-<version>.zip (or calculadora-juridica-<version>.zip), with manifest.json at the root.
  * Stops without writing the zip if verify.mjs finds any problem.
  */
 import { execFileSync } from "child_process";
@@ -15,12 +15,23 @@ import { listFiles, verify } from "./verify.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const target = process.argv[2] ?? "chrome";
-const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+if (!["chrome", "firefox", "calculadora"].includes(target)) {
+  console.error(`Unknown target: ${target}. Use chrome, firefox or calculadora.`);
+  process.exit(1);
+}
+const calc = target === "calculadora";
+const pkg = JSON.parse(readFileSync(join(ROOT, calc ? "calculadora/package.json" : "package.json"), "utf8"));
 const dist = join(ROOT, "dist", target);
+const name = calc ? "calculadora-juridica" : `clausesense-${target}`;
 
-execFileSync(process.execPath, [join(ROOT, "scripts/build.mjs"), target], { stdio: "inherit" });
+execFileSync(
+  process.execPath,
+  calc ? [join(ROOT, "scripts/calculadora/build.mjs")] : [join(ROOT, "scripts/build.mjs"), target],
+  { stdio: "inherit" }
+);
 
-const problems = verify(dist, pkg.version);
+// The calculator may contact the Central Bank API, and nothing else; ClauseSense contacts nothing.
+const problems = verify(dist, pkg.version, calc ? { networkOrigins: ["https://api.bcb.gov.br"] } : {});
 if (problems.length) {
   console.error("Package check failed:\n- " + problems.join("\n- "));
   process.exit(1);
@@ -60,6 +71,6 @@ function zip(entries) {
 
 const entries = listFiles(dist).sort().map((name) => ({ name, data: readFileSync(join(dist, name)) }));
 mkdirSync(join(ROOT, "release"), { recursive: true });
-const out = join(ROOT, "release", `clausesense-${target}-${pkg.version}.zip`);
+const out = join(ROOT, "release", `${name}-${pkg.version}.zip`);
 writeFileSync(out, zip(entries));
 console.log(`Package ready → ${out} (${entries.length} files)`);

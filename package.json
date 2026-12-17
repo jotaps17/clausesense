@@ -13,7 +13,10 @@
     "build:dev": "node scripts/build.mjs chrome --dev",
     "package": "node scripts/package.mjs chrome",
     "package:firefox": "node scripts/package.mjs firefox",
-    "check": "npm run typecheck && npm test && npm run package"
+    "check": "npm run typecheck && npm test && npm run package && npm run package:calculadora",
+    "build:calculadora": "node scripts/calculadora/build.mjs",
+    "package:calculadora": "node scripts/package.mjs calculadora",
+    "indices:atualizar": "node scripts/calculadora/update-indices.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.268",

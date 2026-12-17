@@ -54,8 +54,15 @@ function manifestFiles(m) {
   ].filter(Boolean);
 }
 
-/** Returns a list of problems for the built folder `dist`; empty when sound. */
-export function verify(dist, expectedVersion) {
+/**
+ * Returns a list of problems for the built folder `dist`; empty when sound.
+ *
+ * `options.networkOrigins` lists the only origins an extension may contact (the calculator
+ * reads the Central Bank API). With it, fetch() is allowed and URLs must start with one of
+ * those origins; the manifest's CSP connect-src must name exactly those origins.
+ */
+export function verify(dist, expectedVersion, options = {}) {
+  const networkOrigins = options.networkOrigins ?? [];
   const problems = [];
   const files = listFiles(dist);
   const fileSet = new Set(files);
@@ -82,6 +89,13 @@ export function verify(dist, expectedVersion) {
     }
   }
 
+  const csp = manifest.content_security_policy?.extension_pages ?? "";
+  const connect = /(?:^|;)\s*connect-src\s+([^;]*)/.exec(csp)?.[1]?.trim().split(/\s+/) ?? [];
+  const expectedConnect = networkOrigins.length ? networkOrigins : ["'none'"];
+  if (connect.join(" ") !== expectedConnect.join(" ")) {
+    problems.push(`CSP connect-src is "${connect.join(" ")}", expected "${expectedConnect.join(" ")}"`);
+  }
+
   for (const f of files) {
     if (FORBIDDEN_FILES.test(f)) problems.push(`development file in the package: ${f}`);
     if (f.endsWith(".html")) {
@@ -95,10 +109,12 @@ export function verify(dist, expectedVersion) {
     if (f.endsWith(".js")) {
       const code = read(f);
       for (const [pattern, label] of FORBIDDEN_CODE) {
+        if (label === "fetch()" && networkOrigins.length) continue;
         if (pattern.test(code)) problems.push(`${f} contains ${label}`);
       }
       for (const [url] of code.matchAll(/https?:\/\/[^\s"'`)]+/g)) {
-        if (!ALLOWED_URLS.includes(url)) problems.push(`${f} contains an unexpected URL: ${url}`);
+        const allowed = ALLOWED_URLS.includes(url) || networkOrigins.some((o) => url === o || url.startsWith(o + "/"));
+        if (!allowed) problems.push(`${f} contains an unexpected URL: ${url}`);
       }
     }
   }

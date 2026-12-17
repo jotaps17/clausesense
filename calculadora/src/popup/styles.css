@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light dark;
+  --fundo: #ffffff;
+  --texto: #1b2430;
+  --suave: #5b6675;
+  --borda: #d5dbe3;
+  --campo: #f6f8fa;
+  --marca: #1e3a5f;
+  --marca-texto: #ffffff;
+  --aviso: #8a5a00;
+  --aviso-fundo: #fff6e0;
+  --erro: #a1262b;
+  --erro-fundo: #fdecec;
+  font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #14181e; --texto: #e6e9ee; --suave: #9aa4b2; --borda: #2e3540; --campo: #1c222a;
+    --marca: #6ea0d8; --marca-texto: #0b1220; --aviso: #f2c46d; --aviso-fundo: #2c2414;
+    --erro: #f19a9e; --erro-fundo: #2e1717;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); }
+.app { width: 420px; padding: 12px 14px 10px; }
+.app.aba { width: auto; max-width: 760px; margin: 24px auto; }
+header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+h1 { font-size: 15px; margin: 0; color: var(--marca); }
+.acoes-topo { display: flex; gap: 10px; }
+.abas { display: flex; border-bottom: 1px solid var(--borda); margin-bottom: 10px; }
+.abas button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 0; color: var(--suave); font: inherit; cursor: pointer; }
+.abas button[aria-selected="true"] { color: var(--texto); border-bottom-color: var(--marca); font-weight: 600; }
+form { display: flex; flex-direction: column; gap: 8px; }
+.linha { display: flex; gap: 8px; align-items: end; }
+.linha > label { flex: 1; min-width: 0; }
+label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--suave); }
+label.check { flex: 0 0 92px; flex-direction: row; align-items: center; gap: 6px; color: var(--texto); padding-bottom: 6px; }
+input, select { font: inherit; color: var(--texto); background: var(--campo); border: 1px solid var(--borda); border-radius: 5px; padding: 5px 6px; width: 100%; }
+input[type="checkbox"] { width: auto; }
+input:disabled, select:disabled { opacity: .5; }
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--marca); outline-offset: 1px; }
+details { border: 1px solid var(--borda); border-radius: 6px; padding: 6px 8px; }
+details[open] { display: flex; flex-direction: column; gap: 8px; }
+summary { cursor: pointer; color: var(--suave); font-size: 12px; }
+.botoes { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button { font: inherit; border: 1px solid var(--borda); background: var(--campo); color: var(--texto); border-radius: 5px; padding: 5px 10px; cursor: pointer; }
+button.primario { background: var(--marca); color: var(--marca-texto); border-color: var(--marca); font-weight: 600; }
+button.link { border: 0; background: none; padding: 0; color: var(--marca); text-decoration: underline; }
+.disponivel { margin-left: auto; font-size: 11px; color: var(--suave); }
+.nota, .detalhe { color: var(--suave); font-size: 12px; margin: 0; }
+.erro { color: var(--erro); background: var(--erro-fundo); padding: 6px 8px; border-radius: 5px; }
+.aviso { color: var(--aviso); background: var(--aviso-fundo); padding: 6px 8px; border-radius: 5px; font-size: 12px; margin: 4px 0; }
+.resultado { margin-top: 12px; border-top: 1px solid var(--borda); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.item { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.item span:last-child { white-space: nowrap; }
+.item.forte { font-weight: 700; font-size: 14px; border-top: 1px solid var(--borda); padding-top: 4px; margin-top: 2px; }
+.fase { display: flex; flex-direction: column; gap: 1px; }
+.memoria { max-height: 260px; overflow: auto; border: 1px solid var(--borda); border-radius: 5px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+th, td { padding: 3px 6px; text-align: right; border-bottom: 1px solid var(--borda); }
+th { position: sticky; top: 0; background: var(--campo); }
+th:first-child, td:first-child, th:nth-child(2), td:nth-child(2) { text-align: left; }
+footer { margin-top: 12px; color: var(--suave); font-size: 11px; }

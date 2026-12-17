@@ -1,0 +1,6 @@
+{
+  "name": "calculadora-juridica",
+  "version": "0.1.0",
+  "description": "Versão da extensão Calculadora Jurídica. As dependências ficam no package.json da raiz.",
+  "private": true
+}
