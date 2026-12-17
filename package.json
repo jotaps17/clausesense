@@ -22,7 +22,7 @@
     "@types/chrome": "^0.0.268",
     "@types/firefox-webext-browser": "^120.0.0",
     "@types/jest": "^30.0.0",
-    "@types/node": "^20.14.0",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "jest": "^30.5.2",
     "preact": "^10.22.0",
