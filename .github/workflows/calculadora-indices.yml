@@ -1,0 +1,40 @@
+# Atualiza todo mês os índices embutidos na Calculadora Jurídica e abre um PR.
+# Nada entra no main sem revisão.
+name: Atualizar índices da calculadora
+
+on:
+  schedule:
+    - cron: "0 12 15 * *" # dia 15, depois que o BCB publica o mês anterior
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  indices:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run indices:atualizar
+      - run: npm test
+      - name: Abrir PR se houver mudança
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- calculadora/data/indices.json; then echo "Sem mudanças."; exit 0; fi
+          BRANCH="indices/$(date +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add calculadora/data/indices.json
+          git commit -m "Calculadora: índices BCB de $(date +%m/%Y)"
+          git push -u origin "$BRANCH" --force-with-lease
+          gh pr create --title "Calculadora: índices BCB de $(date +%m/%Y)" \
+            --body "Atualização automática de calculadora/data/indices.json. Confira as diferenças antes do merge." \
+            --base main --head "$BRANCH" || echo "PR já existe."
